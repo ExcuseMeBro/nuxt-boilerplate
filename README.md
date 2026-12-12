@@ -18,13 +18,13 @@ npm run dev
 
 If you don't use nvm, install Node directly and skip the two nvm commands. Open [localhost:3000](http://localhost:3000). Click **REST API demo** to call the local hello endpoint. No database or credentials are needed for this example.
 
-| URL | What to expect |
-| --- | --- |
-| `/`, `/uz`, `/ru` | Localized landing page with a VueUse Motion entrance and REST example |
-| `/users` | Two local example records rendered by `UserList`, not a backend directory |
-| `/login` | Email/password form; pending and failure states until an API accepts the request |
-| `/api/v1/hello` | GET → `{"message":"Hello from REST API."}` |
-| `/api/v1/health` | GET → status, service name and ISO timestamp; not a dependency readiness check |
+| URL               | What to expect                                                                   |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `/`, `/uz`, `/ru` | Localized landing page with a VueUse Motion entrance and REST example            |
+| `/users`          | Two local example records rendered by `UserList`, not a backend directory        |
+| `/login`          | Email/password form; pending and failure states until an API accepts the request |
+| `/api/v1/hello`   | GET → `{"message":"Hello from REST API."}`                                       |
+| `/api/v1/health`  | GET → status, service name and ISO timestamp; not a dependency readiness check   |
 
 Page paths also accept the Uzbek and Russian prefixes (for example `/uz/users`). The API paths do not. An unknown page returns a localized HTTP 404.
 
@@ -32,14 +32,14 @@ Page paths also accept the Uzbek and Russian prefixes (for example `/uz/users`).
 
 Use `.env` for local development. The values below are public: never put credentials or signing keys in them. Restart the development server after changes.
 
-| Variable | Example | Purpose |
-| --- | --- | --- |
-| `NUXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Origin for i18n metadata; set before building |
-| `NUXT_PUBLIC_API_BASE_URL` | `http://localhost:3000/api/v1` | REST base; defaults to `/api/v1` if unset |
-| `NUXT_PUBLIC_AUTH_LOGIN_PATH` | `/auth/login` | Sign in |
-| `NUXT_PUBLIC_AUTH_REFRESH_PATH` | `/auth/refresh` | Exchange a refresh token |
-| `NUXT_PUBLIC_AUTH_ME_PATH` | `/auth/me` | Current user |
-| `NUXT_PUBLIC_AUTH_LOGOUT_PATH` | `/auth/logout` | End the session |
+| Variable                        | Example                        | Purpose                                       |
+| ------------------------------- | ------------------------------ | --------------------------------------------- |
+| `NUXT_PUBLIC_SITE_URL`          | `http://localhost:3000`        | Origin for i18n metadata; set before building |
+| `NUXT_PUBLIC_API_BASE_URL`      | `http://localhost:3000/api/v1` | REST base; defaults to `/api/v1` if unset     |
+| `NUXT_PUBLIC_AUTH_LOGIN_PATH`   | `/auth/login`                  | Sign in                                       |
+| `NUXT_PUBLIC_AUTH_REFRESH_PATH` | `/auth/refresh`                | Exchange a refresh token                      |
+| `NUXT_PUBLIC_AUTH_ME_PATH`      | `/auth/me`                     | Current user                                  |
+| `NUXT_PUBLIC_AUTH_LOGOUT_PATH`  | `/auth/logout`                 | End the session                               |
 
 The base URL applies to **all** client calls, including the hello demo. If you change it to an external service, implement `/hello` there or adapt `src/pages/index.vue`. For SSR, the server and browser must both be able to reach the URL. Prefer a same-origin reverse proxy; `localhost` inside a container is the container itself.
 
@@ -60,12 +60,12 @@ Render pending, error and empty states before reading `data.value`. The helper s
 
 The Pinia store in `src/stores/auth.ts` expects the following contract. Paths are relative to the API base and can be changed above.
 
-| Method | Path | Contract |
-| --- | --- | --- |
-| POST | `/auth/login` | Send `email` and `password`; return tokens and optionally a user |
-| POST | `/auth/refresh` | Sends both `refreshToken` and `refresh_token`; return fresh tokens |
-| GET | `/auth/me` | Return the user object directly |
-| POST | `/auth/logout` | End the session. Local state is also cleared if the call fails. |
+| Method | Path            | Contract                                                           |
+| ------ | --------------- | ------------------------------------------------------------------ |
+| POST   | `/auth/login`   | Send `email` and `password`; return tokens and optionally a user   |
+| POST   | `/auth/refresh` | Sends both `refreshToken` and `refresh_token`; return fresh tokens |
+| GET    | `/auth/me`      | Return the user object directly                                    |
+| POST   | `/auth/logout`  | End the session. Local state is also cleared if the call fails.    |
 
 Example login response (replace the placeholders with actual JWTs):
 
@@ -87,33 +87,33 @@ The middleware checks expiry, attempts refresh if possible and otherwise redirec
 
 ## Project map
 
-| Location | Change here to… |
-| --- | --- |
-| `nuxt.config.ts` | Adjust runtime defaults, modules, language routing, headers and asset compression |
-| `src/app.vue`, `src/layouts/` | Change page metadata, navigation or the empty error layout |
-| `src/pages/`, `src/components/` | Add file-based routes and reusable UI |
-| `src/locales/{en,uz,ru}.json` | Add matching message keys in all languages |
-| `src/server/api/v1/` | Add Nitro endpoints such as `items.get.ts` → `GET /api/v1/items` |
-| `src/composables/`, `src/stores/`, `src/middleware/` | Adapt HTTP and session behavior |
-| `src/types/`, `src/utils/jwt.ts` | Change data contracts and the client expiry check |
-| `tests/` | Add Vitest unit tests |
+| Location                                             | Change here to…                                                                   |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `nuxt.config.ts`                                     | Adjust runtime defaults, modules, language routing, headers and asset compression |
+| `src/app.vue`, `src/layouts/`                        | Change page metadata, navigation or the empty error layout                        |
+| `src/pages/`, `src/components/`                      | Add file-based routes and reusable UI                                             |
+| `src/locales/{en,uz,ru}.json`                        | Add matching message keys in all languages                                        |
+| `src/server/api/v1/`                                 | Add Nitro endpoints such as `items.get.ts` → `GET /api/v1/items`                  |
+| `src/composables/`, `src/stores/`, `src/middleware/` | Adapt HTTP and session behavior                                                   |
+| `src/types/`, `src/utils/jwt.ts`                     | Change data contracts and the client expiry check                                 |
+| `tests/`                                             | Add Vitest unit tests                                                             |
 
 Use `t('nav.home')` from `useI18n()` for text and `useLocalePath()` for internal links. English has no prefix. Browser detection runs on the root route and stores the selection in `i18n_redirected`.
 
 ## Checks and scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Nuxt with hot reload |
-| `npm run check` | Type-check, run Biome and run Vitest once |
-| `npm run typecheck` | Check TypeScript and Vue templates |
-| `npm run lint` / `npm run lint:fix` | Check or apply Biome fixes |
-| `npm run format` | Rewrite formatting |
-| `npm test` / `npm test -- --run` | Watch locally or run once |
-| `npm run audit` | Check the dependency tree; fail at moderate severity or higher |
-| `npm run build` / `npm run preview` | Build the Node server or preview the last build |
-| `npm run generate` | Prerender static files; no running Nitro API on a static host |
-| `npm run devtools:enable` / `npm run devtools:disable` | Toggle Nuxt DevTools |
+| Command                                                | Purpose                                                        |
+| ------------------------------------------------------ | -------------------------------------------------------------- |
+| `npm run dev`                                          | Start Nuxt with hot reload                                     |
+| `npm run check`                                        | Type-check, run Biome and run Vitest once                      |
+| `npm run typecheck`                                    | Check TypeScript and Vue templates                             |
+| `npm run lint` / `npm run lint:fix`                    | Check or apply Biome fixes                                     |
+| `npm run format`                                       | Rewrite formatting                                             |
+| `npm test` / `npm test -- --run`                       | Watch locally or run once                                      |
+| `npm run audit`                                        | Check the dependency tree; fail at moderate severity or higher |
+| `npm run build` / `npm run preview`                    | Build the Node server or preview the last build                |
+| `npm run generate`                                     | Prerender static files; no running Nitro API on a static host  |
+| `npm run devtools:enable` / `npm run devtools:disable` | Toggle Nuxt DevTools                                           |
 
 `npm ci` runs Nuxt prepare and configures Husky. The pre-commit hook checks staged files. Use `HUSKY=0` in non-Git builds. The lockfile overrides `tar` for node-pre-gyp and `minimatch` for readdir-glob; review these pins when updating the parent packages.
 
