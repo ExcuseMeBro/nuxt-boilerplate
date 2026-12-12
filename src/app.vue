@@ -14,21 +14,8 @@ useSeoMeta({
   <div class="app">
     <Html :lang="head.htmlAttrs?.lang" :dir="head.htmlAttrs?.dir">
       <Head>
-        <Link
-          v-for="link in head.link"
-          :id="link.id"
-          :key="link.id"
-          :rel="link.rel"
-          :href="link.href"
-          :hreflang="link.hreflang"
-        />
-        <Meta
-          v-for="meta in head.meta"
-          :id="meta.id"
-          :key="meta.id"
-          :property="meta.property"
-          :content="meta.content"
-        />
+        <Link v-for="link in head.link" :key="link.id" v-bind="link" />
+        <Meta v-for="meta in head.meta" :key="meta.id" v-bind="meta" />
       </Head>
       <Body>
         <NuxtLayout>
