@@ -3,6 +3,7 @@ import type { LoginCredentials } from '~/types/auth'
 
 const { t } = useI18n()
 const route = useRoute()
+const localePath = useLocalePath()
 const auth = useAuthStore()
 
 const form = reactive<LoginCredentials>({
@@ -18,7 +19,7 @@ const submit = async () => {
 
   try {
     await auth.login(form)
-    await navigateTo(String(route.query.redirect || '/'))
+    await navigateTo(String(route.query.redirect || localePath('/')))
   } catch {
     errorMessage.value = t('auth.failed')
   } finally {

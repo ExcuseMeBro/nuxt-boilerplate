@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,15 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": [
-      "**",
-      "!node_modules",
-      "!.nuxt",
-      "!.output",
-      "!coverage",
-      "!dist",
-      "!public/intro.mp4"
-    ]
+    "includes": ["**", "!node_modules", "!.nuxt", "!.output", "!coverage", "!dist"]
   },
   "formatter": {
     "enabled": true,
@@ -26,7 +18,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnusedImports": "error",
         "noUnusedVariables": "off",
