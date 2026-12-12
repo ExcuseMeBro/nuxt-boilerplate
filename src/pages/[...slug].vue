@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const localePath = useLocalePath()
+setResponseStatus(404)
 
 definePageMeta({
   layout: 'empty'
@@ -12,7 +14,7 @@ definePageMeta({
     <p>
       {{ t('errors.notFound') }}
     </p>
-    <NuxtLink to="/">
+    <NuxtLink :to="localePath('/')">
       {{ t('errors.backHome') }}
     </NuxtLink>
   </div>

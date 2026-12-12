@@ -6,8 +6,7 @@
   "nav": {
     "home": "Bosh sahifa",
     "users": "Foydalanuvchilar",
-    "login": "Kirish",
-    "logout": "Chiqish"
+    "login": "Kirish"
   },
   "home": {
     "title": "Production-ready Nuxt starter",
@@ -26,6 +25,5 @@
     "notFound": "Sahifa topilmadi",
     "backHome": "Bosh sahifaga qaytish"
   },
-  "footer": "Nuxt best practice asosida qurilgan.",
-  "welcome": "Nuxt Boilerplate'ga xush kelibsiz"
+  "footer": "Nuxt best practice asosida qurilgan."
 }

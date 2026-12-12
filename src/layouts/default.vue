@@ -1,17 +1,18 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const localePath = useLocalePath()
 </script>
 
 <template>
   <header>
     <nav aria-label="Main navigation">
-      <NuxtLink to="/">
+      <NuxtLink :to="localePath('/')">
         {{ t('nav.home') }}
       </NuxtLink>
-      <NuxtLink to="/users">
+      <NuxtLink :to="localePath('/users')">
         {{ t('nav.users') }}
       </NuxtLink>
-      <NuxtLink to="/login">
+      <NuxtLink :to="localePath('/login')">
         {{ t('nav.login') }}
       </NuxtLink>
       <LocaleSwitch />

@@ -2,13 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-05-03',
   srcDir: 'src/',
+  serverDir: 'src/server/',
   devtools: {
     enabled: false
   },
   runtimeConfig: {
     public: {
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL ?? '/api/v1',
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
       auth: {
         loginPath: process.env.NUXT_PUBLIC_AUTH_LOGIN_PATH ?? '/auth/login',
         refreshPath: process.env.NUXT_PUBLIC_AUTH_REFRESH_PATH ?? '/auth/refresh',
@@ -24,7 +24,7 @@ export default defineNuxtConfig({
   imports: {
     dirs: ['stores']
   },
-  modules: ['@vueuse/nuxt', '@vueuse/motion/nuxt', '@pinia/nuxt', '@nuxtjs/i18n'],
+  modules: ['@vueuse/motion/nuxt', '@pinia/nuxt', '@nuxtjs/i18n'],
   i18n: {
     strategy: 'prefix_except_default',
     detectBrowserLanguage: {
@@ -35,22 +35,27 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'en',
-        iso: 'en-US',
+        language: 'en-US',
+        file: 'en.json',
         name: 'English'
       },
       {
         code: 'uz',
-        iso: 'uz-UZ',
+        language: 'uz-UZ',
+        file: 'uz.json',
         name: "O'zbek"
       },
       {
         code: 'ru',
-        iso: 'ru-RU',
+        language: 'ru-RU',
+        file: 'ru.json',
         name: 'Русский'
       }
     ],
     defaultLocale: 'en',
-    vueI18n: './i18n.config.ts'
+    restructureDir: '.',
+    langDir: 'src/locales',
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   },
   nitro: {
     compressPublicAssets: true

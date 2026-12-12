@@ -6,8 +6,7 @@
   "nav": {
     "home": "Главная",
     "users": "Пользователи",
-    "login": "Войти",
-    "logout": "Выйти"
+    "login": "Войти"
   },
   "home": {
     "title": "Production-ready Nuxt starter",
@@ -26,6 +25,5 @@
     "notFound": "Страница не найдена",
     "backHome": "Вернуться на главную"
   },
-  "footer": "Собрано по Nuxt best practices.",
-  "welcome": "Добро пожаловать в Nuxt Boilerplate"
+  "footer": "Собрано по Nuxt best practices."
 }

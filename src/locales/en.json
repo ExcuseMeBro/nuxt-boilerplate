@@ -6,8 +6,7 @@
   "nav": {
     "home": "Home",
     "users": "Users",
-    "login": "Sign in",
-    "logout": "Sign out"
+    "login": "Sign in"
   },
   "home": {
     "title": "Production-ready Nuxt starter",
@@ -26,6 +25,5 @@
     "notFound": "Page not found",
     "backHome": "Back to home"
   },
-  "footer": "Built with Nuxt best practices.",
-  "welcome": "Welcome to Nuxt Boilerplate"
+  "footer": "Built with Nuxt best practices."
 }
