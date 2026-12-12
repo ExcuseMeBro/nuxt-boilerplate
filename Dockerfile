@@ -11,6 +11,8 @@ ENV NODE_ENV=development HUSKY=0 NUXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# npm ci prepared types before the Nuxt config and source were available.
+RUN npm run postinstall
 
 FROM dependencies AS development
 EXPOSE 3000

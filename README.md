@@ -54,7 +54,7 @@ const { data, error, status } = await useAsyncData('hello', () =>
 )
 ```
 
-Render pending, error and empty states before reading `data.value`. The helper sends JSON accept and language headers. For authenticated calls it adds the session's authorization header unless already supplied. A 401 can trigger one session refresh and replay. Set `retryOnAuth: false` for requests that should not be replayed. Use trusted API paths only; never pass an untrusted absolute URL to an authenticated request.
+Render pending, error and empty states before reading `data.value`. The helper sends JSON accept and language headers. By default the first request uses the session token unless you provide an authorization header. A 401 can trigger one refresh and replay with the new session token, replacing that header. Use `skipAuth: true` when supplying separate credentials, or `retryOnAuth: false` to disable replay only. Use trusted API paths only; never pass an untrusted absolute URL to an authenticated request.
 
 ## Connecting authentication
 
@@ -145,7 +145,7 @@ These targets wrap Docker Compose. The default services use built-in settings; C
 
 ```sh
 docker build --build-arg NUXT_PUBLIC_SITE_URL=https://example.org -t nuxt-boilerplate .
-docker run --rm -p 3000:3000 --env-file .env nuxt-boilerplate
+docker run --rm -p 3000:3000 -e NUXT_PUBLIC_API_BASE_URL=/api/v1 nuxt-boilerplate
 ```
 
 If login returns 404 but health works, the local Nitro server is running without an auth backend. If a new component or page has missing types, run `npm run postinstall` to regenerate `.nuxt/` and restart the editor's Vue language service.
